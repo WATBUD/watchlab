@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { toast } from "sonner";
 
 import { useAuthStore } from "@/store/auth";
@@ -13,7 +14,7 @@ import {
   useAddStock,
   useDeleteStock,
 } from "@/hooks/use-stocks";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -87,16 +88,24 @@ export default function StocksPage() {
     <main className="mx-auto max-w-3xl space-y-6 p-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">📈 我的追蹤清單</h1>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            clearToken();
-            router.push("/login");
-          }}
-        >
-          登出
-        </Button>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/screener"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            布林下軌選股
+          </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              clearToken();
+              router.push("/login");
+            }}
+          >
+            登出
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -141,6 +150,7 @@ export default function StocksPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>股票代號</TableHead>
+                  <TableHead>名稱</TableHead>
                   <TableHead>備註</TableHead>
                   <TableHead>狀態</TableHead>
                   <TableHead className="text-right">操作</TableHead>
@@ -150,7 +160,7 @@ export default function StocksPage() {
                 {(stocks ?? []).length === 0 ? (
                   <TableRow>
                     <TableCell
-                      colSpan={4}
+                      colSpan={5}
                       className="py-8 text-center text-muted-foreground"
                     >
                       尚無追蹤股票，從上方新增一檔吧。
@@ -162,6 +172,7 @@ export default function StocksPage() {
                       <TableCell className="font-medium">
                         {stock.stock_id}
                       </TableCell>
+                      <TableCell>{stock.name || "—"}</TableCell>
                       <TableCell>{stock.note || "—"}</TableCell>
                       <TableCell>
                         {stock.is_blocked ? (

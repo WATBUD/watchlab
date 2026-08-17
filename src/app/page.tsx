@@ -43,6 +43,12 @@ export default function Home() {
               <Link href="/stocks" className={buttonVariants()}>
                 我的追蹤清單
               </Link>
+              <Link
+                href="/screener"
+                className={buttonVariants({ variant: "secondary" })}
+              >
+                布林下軌選股
+              </Link>
               <Button variant="outline" onClick={() => clearToken()}>
                 登出
               </Button>

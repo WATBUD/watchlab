@@ -2,7 +2,11 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import type { ApiResponse, TrackedStock } from "@/lib/types";
+import type {
+  ApiResponse,
+  TrackedStock,
+  BollingerTouchResult,
+} from "@/lib/types";
 
 const TRACKING_KEY = ["tracking-list"];
 
@@ -34,6 +38,25 @@ export function useAddStock() {
       return data;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: TRACKING_KEY }),
+  });
+}
+
+// 布林下軌選股：觸碰下軌的股票清單
+export function useBollingerLowerTouch(
+  enabled: boolean,
+  params?: { date?: string; period?: number; k?: number }
+) {
+  return useQuery({
+    queryKey: ["bollinger-lower-touch", params ?? {}],
+    enabled,
+    queryFn: async () => {
+      const { data } = await api.get<ApiResponse<BollingerTouchResult>>(
+        "/stock/bollinger-lower-band-touch",
+        { params }
+      );
+      if (!data.success) throw new Error(data.status || "查詢失敗");
+      return data.result;
+    },
   });
 }
 
