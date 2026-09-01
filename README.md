@@ -33,7 +33,7 @@ npm run dev
 
 | 變數 | 說明 |
 |------|------|
-| `NEXT_PUBLIC_API_BASE_URL` | 後端 API 位址（本機 `http://localhost:5201`；線上填 Render 網址）|
+| `NEXT_PUBLIC_API_BASE_URL` | 後端 origin（本機 `http://localhost:5201`；線上填 Render 網址，不需附加 `/api/watchlab`）|
 
 ## 部署
 

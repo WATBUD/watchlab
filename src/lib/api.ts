@@ -1,8 +1,12 @@
 import axios from "axios";
 import { useAuthStore } from "@/store/auth";
 
+const backendBaseURL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5201"
+).replace(/\/$/, "");
+
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5201",
+  baseURL: `${backendBaseURL}/api/watchlab`,
 });
 
 // 每個請求自動帶上 JWT
